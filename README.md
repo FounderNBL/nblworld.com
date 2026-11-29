@@ -1,22 +1,16 @@
-## CURRENT FOUNDER DECISION — October 14, 2026
+# NBL World
 
-**NBL World (`nblworld.com`) is the commercial-facing shop/discovery brand.** The Founder approved moving Clerk-authenticated Beans, human-to-human NBL Messenger, University/Grey, academic records, usage/credits and NBL-owned Stripe checkouts permanently to **`newbeansland.org`**, the existing primary Clerk domain. `accounts.newbeansland.org` hosts secure authentication; no Clerk satellite plan is needed. This supersedes all October 8 statements below assigning interactive member features to `.com`. Keep the NBL World official artwork and independent Shopify/books shop links. Former member URLs here redirect to their `.org` counterparts. Existing University, Chat, Study Lab and Founder Voice source/test history is preserved for rollback, but the active UI and academic security tests now belong in website PR #407. No checkout, EAS release, Supabase deployment or merge is authorized by this draft. Do not reintroduce Clerk sessions or customer payment UI on `.com`.
+**Gold · Current Founder direction.** [NBL World](https://nblworld.com/) is the public discovery and commerce site. It hosts the shop and company profile and links to the existing external storefronts. [New Beansland](https://newbeansland.org/) hosts the full NBL experience, including World Cards and member entry points. The Beans repository owns the AI, shared backend and Android app. Pulse owns social infrastructure. Desk owns internal decisions and handoffs.
 
----
+| Area | Repository location |
+| --- | --- |
+| Public storefront and company profile | `index.html`, `company-profile.html`, `assets/` |
+| Existing hosted URLs and handoffs | Root HTML, associated styles and scripts, `CNAME`, `sitemap.xml` |
+| Verification | `scripts/`, `tests/`, `playwright.config.mjs` |
+| GitHub checks | `.github/workflows/` |
 
-# NBL World — live customer experience
+**Purple · Public with context.** Existing member URLs on NBL World hand off to `newbeansland.org`. NBL-owned account access and checkout live on `.org`, while the existing independent commerce links remain on NBL World.
 
-**Founder ownership decision (2026-10-08).** This README overrides older descriptions that call NBL World only a University front door. The actual customer-facing **Beans, human NBL Messenger, and NBL University experience belongs here**.
+**Red · Protected.** University implementation and related legacy source and tests are on hold.
 
-- **Beans:** customer interacts with the AI at `nblworld.com`, not as a separately maintained interactive product inside `newbeansland.org`.
-- **NBL Messenger:** people message people: community/DMs/Study Hall. **Beans** is the AI assistant. The old “NBL Chat” name is retired for public use.
-- **NBL University:** Professor Grey/Virgo, student classes, course progress, coursework and academic records, with protected server-side gates.
-- **Accounts/plans/usage:** any signed-in customer work, wallet/credits, plans, checkout and support surfaces belong in the NBL World experience, only when the secure backend and payment flow actually support them.
-- **Shared secure backend:** protected runtime functions, student data, answer keys, provider keys and LOCKE entitlements stay on the server (Supabase / protected authorized source); they must NEVER be pushed as static public site content.
-- **Public visitor site:** `newbeansland.org` is for look/touch/read/explore. It links people here to do member tasks.
-- **Development decisions:** Desk (`FounderNBL/nbl-desk`) writes and checks the paper handoff before changes to this repo.
-- **Protected NBL IP:** Playground is private NBL canon/master materials, not an API secret vault.
-
-**Current-state caveat:** This is the newly confirmed ownership and desired customer route, **not evidence that Beans chat, new prices/usage, or every University transaction is already live here**. Preserve existing pages and branch work; reconcile safely in a separate future build cycle. No E2E work in this paper cycle. Founder’s Office, game and video are out of scope.
-
-Paper contract: `FounderNBL/nbl-desk/NBL_FOUNDER_REPO_ROUTING_PAPER_PLAN_2026-10-08.md`.
+**Gray · Historical.** The [October 8 routing proposal and October 14 correction](https://github.com/FounderNBL/nblworld.com/blob/6843dd09e62ceb64fe6d9ccffb3ffb4a636e61d0/README.md) remain in Git history. The October 14 decision superseded the October 8 member routing proposal.
