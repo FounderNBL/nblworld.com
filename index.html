@@ -66,6 +66,39 @@
     @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.top{align-items:flex-start}nav{gap:10px 14px}.section{padding:32px 0}.tiles,.services,.shops{grid-template-columns:1fr}.hero-art img{max-height:270px}.tile,.service,.shop{padding:20px}.actions .button{flex:1}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
+<style id="nbl-build-a-block-home-styles">
+/* Real-world NBL Communities feature; intentionally outside the protected six-card grid. */
+.build-block-feature{padding:46px 18px 74px;background:radial-gradient(ellipse at 7% 25%,rgba(27,81,138,.24),transparent 48%),linear-gradient(180deg,#02060b,#071421 48%,#02060b);color:#f7e9d3}
+.build-block-frame{width:min(1390px,100%);margin:0 auto;border:1px solid rgba(230,182,91,.55);border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#101f31 0%,#040b13 72%);box-shadow:0 25px 70px rgba(0,0,0,.5);display:grid;grid-template-columns:minmax(0,1fr)}
+.build-block-visual{position:relative;min-height:0;overflow:hidden;background:#13243b;display:block}
+.build-block-visual img{width:100%;height:auto;display:block;object-fit:contain}
+.build-block-visual:hover img{filter:brightness(1.04)}
+.build-block-art-note{display:block;padding:7px 15px 10px;background:#0c2338;color:#d8e2ee;font-size:.67rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+
+.build-block-copy{padding:clamp(24px,4.4vw,64px) clamp(22px,3.6vw,52px);display:flex;flex-direction:column;justify-content:center;gap:0}
+.build-block-prelude{margin:0 0 14px;color:#f0cf8f;font-size:.78rem;font-weight:900;line-height:1.5;letter-spacing:.16em;text-transform:uppercase}
+.build-block-kicker{margin:0 0 6px;color:#afc9e7;font-size:.75rem;letter-spacing:.1em;font-weight:800;text-transform:uppercase}
+.build-block-copy h2{margin:0;color:#fff;font:900 clamp(2rem,4.7vw,4.2rem)/.98 Arial,Helvetica,sans-serif;letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
+.build-block-copy h2 span{display:block;color:#f0c56f}
+.build-block-slogan{margin:17px 0 12px;font:italic 700 clamp(1.2rem,2.3vw,1.85rem)/1.3 Georgia,serif;color:#f5db9b}
+.build-block-lead{max-width:58ch;margin:6px 0 20px;font-size:clamp(.99rem,1.25vw,1.08rem);line-height:1.7;color:#e4e6e8}
+.build-block-pillars{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px;padding:0}
+.build-block-pillars li{display:flex;align-items:center;min-height:53px;padding:11px 13px;border:1px solid rgba(240,197,111,.25);background:#12273c;color:#f6e9d4;border-radius:9px;font-size:.87rem;font-weight:750;line-height:1.35}
+.build-block-people{padding:16px 0;border-top:1px solid rgba(240,197,111,.28);border-bottom:1px solid rgba(240,197,111,.28);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.build-block-people strong{display:block;font-size:.91rem;color:#f2ca79}
+.build-block-people span{display:block;color:#d3dae4;font-size:.77rem;line-height:1.5;margin-top:4px}
+.build-block-status{font-size:.82rem;line-height:1.55;color:#c9d5e4;margin:17px 0}
+.build-block-actions{display:flex;gap:11px;flex-wrap:wrap}
+.build-block-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:12px 19px;border-radius:9px;background:#e9be6e;color:#111b28;font-size:.81rem;font-weight:900;text-decoration:none}
+.build-block-actions a:last-child{background:transparent;color:#fae6bd;border:1px solid rgba(239,198,111,.65)}
+.build-block-actions a:hover,.build-block-actions a:focus-visible{filter:brightness(1.13);outline-offset:3px}
+.build-block-how{margin:19px 0 0;padding:16px 18px;background:rgba(1,8,18,.58);border-radius:10px;border:1px solid rgba(240,197,111,.21);scroll-margin-top:95px}
+.build-block-how h3{margin:0 0 10px;font:700 1rem Georgia,serif;color:#f0cf8f}
+.build-block-how ol{margin:0;padding-left:19px;color:#d7dfeb;font-size:.84rem;line-height:1.75}
+@media(max-width:1020px){.build-block-frame{grid-template-columns:1fr}.build-block-visual{min-height:0;max-height:none}.build-block-visual img{width:100%;height:auto}.build-block-copy{padding:30px clamp(18px,5vw,45px) 38px}}
+@media(max-width:580px){.build-block-feature{padding:28px 12px 50px}.build-block-frame{border-radius:14px}.build-block-visual{min-height:0;max-height:none}.build-block-copy h2{font-size:clamp(1.83rem,9vw,2.6rem)}.build-block-people{grid-template-columns:1fr}.build-block-pillars{gap:8px}.build-block-pillars li{padding:10px;font-size:.77rem}.build-block-actions a{width:100%}.build-block-prelude{letter-spacing:.095em}}
+@media(prefers-reduced-motion:reduce){.build-block-actions a{transition:none}}
+</style>
 </head>
 <body>
   <header>
@@ -108,7 +141,7 @@
       <h2 id="products-title">Work with New Beansland.</h2>
       <p class="intro">Explore our business direction and discuss your needs with us. Planned initiatives and inquiries are not confirmed bookings or active service commitments.</p>
       <div class="tiles">
-        <article class="tile"><p class="eyebrow">Community initiative · In planning</p><h3>Operation Build-A-Block</h3><p>Start with a block, build a community. A proposed NBL Presents initiative focused on neighborhood support and local collaboration. Campaigns are not open for donations or participation yet.</p></article>
+        <article class="tile"><h3>Operation Build-A-Block</h3><p>Explore the existing NBL Communities initiative.</p><a href="#operation-build-a-block">Explore Build-A-Block →</a></article>
         <article class="tile"><h3>Logistics &amp; coordination</h3><p>Discuss transportation, distribution and operational needs. Availability, scope and requirements must be confirmed before any arrangement.</p><a href="mailto:founder@newbeansland.org?subject=Logistics%20inquiry">Discuss logistics →</a></article>
         <article class="tile"><h3>Commercial space opportunities</h3><p>A place to advertise verified space rental opportunities when available and discuss your space requirements. No current rental inventory or booking is claimed.</p><a href="mailto:founder@newbeansland.org?subject=Commercial%20space%20inquiry">Ask about space →</a></article>
         <article class="tile"><h3>Local business development</h3><p>Help a local business establish its online presence: an initial approved feature on NewBeansland.org, followed by a dedicated independent website and domain when agreed. Each project has its own scope and terms.</p><a href="mailto:founder@newbeansland.org?subject=Local%20business%20inquiry">Discuss your business →</a></article>
@@ -118,6 +151,37 @@
       <div class="feature"><a href="https://newbeansland.org/pricing.html" aria-label="Explore NBL Digital Services"><img src="/assets/work-with-nbl.jpg" width="1229" height="1536" loading="lazy" alt="Work With NBL digital services flyer" style="display:block;width:100%;max-width:390px;height:auto;border-radius:10px"></a><div><h3>Online products and purchases</h3><p>NewBeansland.org is the home of Beans, Pulse, online services, memberships and NBL-owned digital purchases. NBL World introduces the business; the online platform handles its own services.</p><a class="inline" href="https://newbeansland.org/">Visit NewBeansland.org →</a></div></div>
     </section>
 
+<section class="build-block-feature" id="operation-build-a-block" aria-labelledby="build-block-title">
+      <div class="build-block-frame">
+        <a class="build-block-visual" href="build-a-block.html#programs" aria-label="Explore the Build-A-Block community programs"><img src="/file_00000000474481f5986763efd34915a7.png" alt="Operation Build-A-Block: community members working together to beautify a neighborhood, with NBL branding and the message It Takes a Village" loading="lazy" decoding="async" width="1648" height="1000"><span class="build-block-art-note">Illustrative community artwork · Explore the programs</span></a>
+        <div class="build-block-copy">
+          <p class="build-block-prelude">Freddie Pickens and New Beansland bring you…</p>
+          <p class="build-block-kicker">NBL Communities · Community initiative</p>
+          <h2 id="build-block-title">Operation <span>Build-A-Block</span></h2>
+          <p class="build-block-slogan">Start With a Block. Build a Community.</p>
+          <p class="build-block-lead">A real-world neighborhood initiative inspired by Freddie Pickens and developed through New Beansland. We are bringing neighbors together to care for their blocks, create positive opportunities for young people, support elders and make lasting local improvements.</p>
+          <ul class="build-block-pillars" aria-label="Program goals">
+            <li>Neighborhood cleanup &amp; beautification</li>
+            <li>Youth participation &amp; opportunity</li>
+            <li>Support for older neighbors</li>
+            <li>Families, volunteers &amp; community pride</li>
+          </ul>
+          <div class="build-block-people">
+            <div><strong>Freddie Pickens</strong><span>Program originator and community lead</span></div>
+            <div><strong>New Beansland</strong><span>Organizational, technology and creative support</span></div>
+          </div>
+          <p class="build-block-status"><strong>Planning our first block.</strong> We are developing the pilot and welcome conversations with neighbors, volunteers and potential community supporters. No event date is announced yet.</p>
+          <div class="build-block-actions">
+            <a href="build-a-block.html#get-involved">Get involved or ask a question</a>
+            <a href="build-a-block.html#mission">Read the mission &amp; learn</a>
+          </div>
+          <div class="build-block-how" id="build-block-how-it-works">
+            <h3>One block. One real project. Then the next.</h3>
+            <ol><li>Listen to residents and choose the first block.</li><li>Arrange permissions, safety, supplies and volunteers.</li><li>Complete a manageable neighborhood improvement.</li><li>Share verified results and plan the next project.</li></ol>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="discover" class="section" aria-labelledby="discover-title">
       <p class="eyebrow">Our portfolio · Creative divisions</p>
       <h2 id="discover-title">See what we create.</h2>

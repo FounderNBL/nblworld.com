@@ -8,9 +8,11 @@ test("NBL World opens on company and commercial offerings and preserves independ
   await expect(page.getByRole("link",{name:"Explore Business Services"})).toHaveAttribute("href","#products");
   await expect(page.getByRole("heading",{name:"See what we create."})).toBeVisible();
   await expect(page.getByRole("heading",{name:"The business behind the world."})).toBeVisible();
-  for(const name of ["Operation Build-A-Block","Logistics & coordination","Commercial space opportunities","Local business development"]) await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
+  for(const name of ["Logistics & coordination","Commercial space opportunities","Local business development"]) await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
   await expect(page.getByRole("link",{name:"Explore NBL Services"})).toHaveAttribute("href","https://newbeansland.org/pricing.html");
   await expect(page.locator('img[src="/assets/work-with-nbl.jpg"]')).toHaveCount(1);
+  await expect(page.locator("#operation-build-a-block")).toBeVisible();
+  await expect(page.locator("#operation-build-a-block a[href=\"build-a-block.html#get-involved\"]")).toHaveCount(1);
   await expect(page.getByRole("link",{name:"Company profile"})).toHaveAttribute("href","/company-profile.html");
   await expect(page.locator('video source[src*="NBL_Studio_Presents_The_City_Trailer.mp4"]')).toHaveCount(1);
   await expect(page.locator("video")).not.toHaveAttribute("autoplay",/./);
