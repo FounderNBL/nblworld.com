@@ -2,14 +2,16 @@ import {test,expect} from "@playwright/test";
 
 test("NBL World opens on company and commercial offerings and preserves independent shop routes",async({page})=>{
   await page.goto("/");
-  await expect(page).toHaveTitle(/NBL World.*Company, Products/);
+  await expect(page).toHaveTitle(/NBL World.*Company & Business/);
   await expect(page.getByRole("heading",{name:"NBL WORLD",level:1})).toBeVisible();
   await expect(page.getByText("More than a platform. A destination.")).toBeVisible();
-  await expect(page.getByRole("link",{name:"Explore Products & Services"})).toHaveAttribute("href","#products");
+  await expect(page.getByRole("link",{name:"Explore Business Services"})).toHaveAttribute("href","#products");
   await expect(page.getByRole("heading",{name:"See what we create."})).toBeVisible();
   await expect(page.getByRole("heading",{name:"The business behind the world."})).toBeVisible();
-  await expect(page.getByRole("link",{name:"View current memberships and prices"})).toHaveAttribute("href","https://newbeansland.org/pricing.html");
-  await expect(page.getByRole("link",{name:"View current digital services"})).toHaveAttribute("href","https://newbeansland.org/pricing.html#category-services");
+  for(const name of ["Operation Build-A-Block","Logistics & coordination","Commercial space opportunities","Local business development"]) await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
+  await expect(page.getByRole("link",{name:"Explore NBL Services"})).toHaveAttribute("href","https://newbeansland.org/pricing.html");
+  await expect(page.locator('img[src="/assets/work-with-nbl.jpg"]')).toHaveCount(1);
+  await expect(page.getByRole("link",{name:"Company profile"})).toHaveAttribute("href","/company-profile.html");
   await expect(page.locator('video source[src*="NBL_Studio_Presents_The_City_Trailer.mp4"]')).toHaveCount(1);
   await expect(page.locator("video")).not.toHaveAttribute("autoplay",/./);
   await expect(page.getByRole("link",{name:"Explore NBL music"})).toHaveAttribute("href","https://newbeansland.org/studio/");
@@ -34,7 +36,7 @@ test("Project enquiries and public agreement overview are available without chec
 test("company-first layout and retained shops stay readable on mobile",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto("/");
-  await expect(page.getByRole("link",{name:"Explore Products & Services"})).toBeVisible();
+  await expect(page.getByRole("link",{name:"Explore Business Services"})).toBeVisible();
   await expect(page.getByRole("link",{name:"Shop clothing"})).toBeVisible();
   await expect(page.getByRole("link",{name:"Explore books"})).toBeVisible();
   const noOverflow=await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1);
