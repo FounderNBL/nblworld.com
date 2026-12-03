@@ -1,3 +1,19 @@
+# NBL World — the company behind New Beansland
+
+**Current Founder direction — December 2, 2026.** `nblworld.com` is the public-facing company and commercial information website, not another NewBeansland.org.
+
+- **NBL World:** company identity, public business divisions, products and paid services, creative portfolio, retail, partnerships and talent/project inquiries, public company announcements.
+- **NewBeansland.org:** the actual resident platform, Beans, Pulse, messaging, authenticated accounts and existing service/payment routes.
+- **NBLSchool.com:** the University; current hibernation and protected academic boundaries remain intact.
+
+Show published offerings and link to their existing authoritative pricing and purchase destinations. Do not create a second membership catalog with hardcoded prices, Clerk session, checkout, wallet, social feed, chatbot, student portal or production backend. Keep existing Shopify and books storefronts, approved branding, contact routes and the flyer QR destination. Unreleased products remain explicitly labeled; do not publish private Desk or company operational records. Custom production terms require an actual project agreement; no invented prices or availability.
+
+PR #31 implements the corporate-first homepage while preserving the creative portfolio and existing store/redirect contracts. Its revised source needs verification before release; earlier browser results apply to the earlier head only. No University reopening, paid calls, new subscriptions or duplicate infrastructure.
+
+---
+
+## Historical ownership decisions (superseded where inconsistent)
+
 ## CURRENT FOUNDER DECISION — October 14, 2026
 
 **NBL World (`nblworld.com`) is the commercial-facing shop/discovery brand.** The Founder approved moving Clerk-authenticated Beans, human-to-human NBL Messenger, University/Grey, academic records, usage/credits and NBL-owned Stripe checkouts permanently to **`newbeansland.org`**, the existing primary Clerk domain. `accounts.newbeansland.org` hosts secure authentication; no Clerk satellite plan is needed. This supersedes all October 8 statements below assigning interactive member features to `.com`. Keep the NBL World official artwork and independent Shopify/books shop links. Former member URLs here redirect to their `.org` counterparts. Existing University, Chat, Study Lab and Founder Voice source/test history is preserved for rollback, but the active UI and academic security tests now belong in website PR #407. No checkout, EAS release, Supabase deployment or merge is authorized by this draft. Do not reintroduce Clerk sessions or customer payment UI on `.com`.
