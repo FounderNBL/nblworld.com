@@ -1,6 +1,12 @@
+# NBL World — real-world business and commercial opportunities
+
+**Founder direction, December 2, 2026.** NBLWorld.com advertises the company behind New Beansland and its real-world capabilities: Operation Build-A-Block (planned), logistics, space rental opportunities when verified, local business development, partnerships and project inquiries. NewBeansland.org is the digital economy: Beans, Pulse, memberships, online purchases and digital service catalog. A local business may receive an approved temporary feature on .org, then move to its own independent website and domain under agreed terms. World advertises that business-development capability; it does not duplicate .org's storefront, account system, social platform or membership catalog. Keep existing independent clothing/book links and company profile, Work With NBL flyer and QR destination. No invented rental listings, transportation availability, nonprofit status, campaign launch, fundraising, prices or commitments. School remains in hibernation. Only approved public information belongs here; Desk planning stays private.
+
+## Existing repository map (retained)
+
 # NBL World
 
-**Gold · Current Founder direction.** [NBL World](https://nblworld.com/) is the public discovery and commerce site. It hosts the shop and company profile and links to the existing external storefronts. [New Beansland](https://newbeansland.org/) hosts the full NBL experience, including World Cards and member entry points. The Beans repository owns the AI, shared backend and Android app. Pulse owns social infrastructure. Desk owns internal decisions and handoffs.
+**Earlier repository orientation (superseded where inconsistent).** [NBL World](https://nblworld.com/) is the public discovery and commerce site. It hosts the shop and company profile and links to the existing external storefronts. [New Beansland](https://newbeansland.org/) hosts the full NBL experience, including World Cards and member entry points. The Beans repository owns the AI, shared backend and Android app. Pulse owns social infrastructure. Desk owns internal decisions and handoffs.
 
 | Area | Repository location |
 | --- | --- |
