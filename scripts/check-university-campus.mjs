@@ -5,7 +5,7 @@ const errors=[];
 const need=(source,value,why)=>{if(!source.includes(value))errors.push(why);};
 const forbid=(source,value,why)=>{if(source.includes(value))errors.push(why);};
 
-// NBL World .com is now an independent commerce/discovery site, not a Clerk satellite.
+// NBL World is the public company, business, community and commerce site; not a Clerk satellite.
 need(shop,'NBL World Shop',"Commercial NBL World title is missing.");
 need(shop,'https://new-beansland.myshopify.com',"NBL independent Shopify storefront is missing.");
 need(shop,'https://books.newbeansland.org/',"Independent books store is missing.");
@@ -15,7 +15,10 @@ forbid(shop,'clerk.browser.js',"Sales home may not run Clerk sign-in.");
 forbid(shop,'data-nblu-checkout',"Sales home may not duplicate NBL University checkout.");
 forbid(shop,'https://buy.stripe.com/',"Sales home may not bypass the NBL account-billing gateway.");
 forbid(shop,'data-chat-find-form',"Sales home may not host NBL people messaging.");
-need(shop,"Looking for Beans, NBL Messenger or University?","Sales home must name current products.");
+need(shop,'href="https://nblschool.com/">NBL University · Coming Soon', "Public school link must preserve the held state.");
+need(shop,'href="/company-profile.html"',"Company profile navigation missing.");
+need(shop,'id="operation-build-a-block"',"Existing community initiative missing.");
+need(shop,'href="https://newbeansland.org/pulse/"',"Pulse handoff missing.");
 forbid(shop,"Looking for Beans, NBL Chat","Sales home reintroduced retired branding.");
 need(humanChat,"NBL Messenger · Human Messages","Legacy .com chat route must present NBL Messenger branding.");
 
@@ -38,5 +41,5 @@ for(const secret of ["STRIPE_SECRET_KEY","SUPABASE_SERVICE_ROLE_KEY","OPENAI_API
     forbid(html,secret,"Unexpected credential marker on public .com "+name+".");
   }
 }
-if(errors.length){console.error("[nbl-world-sales-only] FAIL");errors.forEach(e=>console.error("- "+e));process.exitCode=1;}
-else console.log("[nbl-world-sales-only] PASS: sales-only NBL World, independent Shopify/books, no Clerk or NBL-owned checkout, safe member-service redirect to primary .org.");
+if(errors.length){console.error("[nbl-world-source] FAIL");errors.forEach(e=>console.error("- "+e));process.exitCode=1;}
+else console.log("[nbl-world-source] PASS: company/community and independent commerce, safe member-service redirects, and held University link.");
