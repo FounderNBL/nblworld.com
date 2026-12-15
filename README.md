@@ -8,25 +8,23 @@
 - Repository flow: the owning repository maintains implementation and tests; deployment hosts serve released revisions; authorized coordination records hold decisions, task ownership, dependencies and receipts, not executable product code. Verify downstream integrations after changes.
 - Preserve authentication, account isolation, cost controls and protected content. Signing, spending and separately held releases require their own authorization.
 
-# NBL World — real-world business and commercial opportunities
+# NBL World: business and partnerships
 
 **Founder direction, December 2, 2026.** NBLWorld.com advertises the company behind New Beansland and its real-world capabilities: Operation Build-A-Block (planned), logistics, space rental opportunities when verified, local business development, partnerships and project inquiries. NewBeansland.org is the digital economy: Beans, Pulse, memberships, online purchases and digital service catalog. A local business may receive an approved temporary feature on .org, then move to its own independent website and domain under agreed terms. World advertises that business-development capability; it does not duplicate .org's storefront, account system, social platform or membership catalog. Keep existing independent clothing/book links and company profile, Work With NBL flyer and QR destination. No invented rental listings, transportation availability, nonprofit status, campaign launch, fundraising, prices or commitments. School remains in hibernation. Only approved public information belongs here; Desk planning stays private.
 
-## Existing repository map (retained)
+## Current site map
 
-# NBL World
-
-**Earlier repository orientation (superseded where inconsistent).** [NBL World](https://nblworld.com/) is the public discovery and commerce site. It hosts the shop and company profile and links to the existing external storefronts. [New Beansland](https://newbeansland.org/) hosts the full NBL experience, including World Cards and member entry points. The Beans repository owns the AI, shared backend and Android app. Pulse owns social infrastructure. Desk owns internal decisions and handoffs.
-
-| Area | Repository location |
+| What visitors want | Where it lives |
 | --- | --- |
-| Public storefront and company profile | `index.html`, `company-profile.html`, `assets/` |
-| Existing hosted URLs and handoffs | Root HTML, associated styles and scripts, `CNAME`, `sitemap.xml` |
-| Verification | `scripts/`, `tests/`, `playwright.config.mjs` |
-| GitHub checks | `.github/workflows/` |
+| Learn about New Beansland and its business capabilities | [NBL World homepage](https://nblworld.com/) and [company profile](https://nblworld.com/company-profile.html) |
+| Ask about a project or introduce their creative work | [Work With NBL](https://nblworld.com/#opportunities). Both buttons open the visitor's email app with a subject and starter text. They do not submit a form, make a booking, or confirm a partnership. |
+| Explore community work | [Operation Build-A-Block](https://nblworld.com/#operation-build-a-block) describes a planned neighborhood initiative. This section is not a fundraising page. |
+| Browse apparel or books | The [World shop section](https://nblworld.com/#shops) links to the existing independent stores. |
+| Use Beans or Pulse, manage an NBL account or membership, or purchase NBL digital services | [NewBeansland.org](https://newbeansland.org/). NBL World links out; it does not duplicate those services or hold the customer account. |
 
-**Purple · Public with context.** Existing member URLs on NBL World hand off to `newbeansland.org`. NBL-owned account access and checkout live on `.org`, while the existing independent commerce links remain on NBL World.
+## Maintaining this repository
 
-**Red · Protected.** University implementation and related legacy source and tests are on hold.
-
-**Gray · Historical.** The [October 8 routing proposal and October 14 correction](https://github.com/FounderNBL/nblworld.com/blob/6843dd09e62ceb64fe6d9ccffb3ffb4a636e61d0/README.md) remain in Git history. The October 14 decision superseded the October 8 member routing proposal.
+- Public pages: `index.html`, `company-profile.html`, and `assets/`. Existing routes and handoffs are maintained in root HTML, associated styles and scripts, `CNAME`, and `sitemap.xml`.
+- Verification: `scripts/`, `tests/`, and `playwright.config.mjs`; GitHub workflows live in `.github/workflows/`.
+- Keep unconfirmed commercial offerings, private partner discussions, and customer data out of the public repository. Preserve the current University hold and legacy routes. Repo changes are not permission to publish to production.
+- For earlier routing decisions, see the [historical README](https://github.com/FounderNBL/nblworld.com/blob/6843dd09e62ceb64fe6d9ccffb3ffb4a636e61d0/README.md). The later October 14 member-routing correction supersedes the October 8 proposal.
