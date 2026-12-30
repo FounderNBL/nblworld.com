@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buildDraft,routes} from '../business-office.mjs';
+const html=fs.readFileSync(new URL('../business-office.html',import.meta.url),'utf8');
+const home=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+for(const [key,route] of Object.entries(routes))test(`${key}: exact recipient and category-bound draft`,()=>{
+ const d=buildDraft(key,{name:'Community & Co',kind:route.kinds[0],details:'What about A&B?\nNo charge today.',consent:true});assert.equal(d.recipient,'founder@newbeansland.org');assert.equal(d.subject,route.subject);assert.equal(decodeURIComponent(d.href.split('&body=')[1]),d.body);assert.equal(new URL(d.href).searchParams.get('subject'),route.subject);assert.match(d.body,/Inquiry:/);assert.match(d.body,/What about A&B/);assert.match(html,new RegExp(`data-door="${key}"`));});
+test('rejects unknown door, forged route kind and no consent',()=>{
+ for(const key of ['__proto__','constructor','fake'])assert.throws(()=>buildDraft(key,{kind:'x',details:'x',consent:true}));
+ assert.throws(()=>buildDraft('join',{kind:routes.hire.kinds[0],details:'x',consent:true}));assert.throws(()=>buildDraft('hire',{kind:routes.hire.kinds[0],details:'x',consent:false}));});
+test('length, blank and control character safeguards',()=>{for(const details of [' ','x'.repeat(1001),'x\u0000y'])assert.throws(()=>buildDraft('hire',{kind:routes.hire.kinds[0],details,consent:true}));assert.throws(()=>buildDraft('hire',{name:'x'.repeat(81),kind:routes.hire.kinds[0],details:'x',consent:true}));});
+test('URI body encoding prevents recipient/header injection',()=>{const d=buildDraft('hire',{kind:routes.hire.kinds[0],details:'x&bcc=outside@example.invalid?subject=X#y',consent:true});const u=new URL(d.href);assert.equal(u.pathname,'founder@newbeansland.org');assert.deepEqual([...u.searchParams.keys()],['subject','body']);assert.equal(u.searchParams.get('bcc'),null);assert.match(u.searchParams.get('body'),/bcc=outside/);});
+test('public copy honest, accessible, no account or data submission',()=>{assert.equal((html.match(/<h1>/g)||[]).length,1);for(const id of ['display-name','inquiry-kind','details','consent'])assert.match(html,new RegExp(`id="${id}"`));assert.ok(html.includes('This form does not upload, store or send'));assert.ok(html.includes('No open position or offer is claimed'));assert.ok(html.includes('not a checkout, applicant database or signing portal'));assert.ok(!/action="https?:|<input[^>]*type="file"|https:\/\/buy\.stripe\.com/.test(html));assert.ok(home.includes('/business-office.html'));assert.ok(home.includes('mailto:founder@newbeansland.org'));});
