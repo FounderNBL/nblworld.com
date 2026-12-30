@@ -15,7 +15,8 @@ forbid(shop,'clerk.browser.js',"Sales home may not run Clerk sign-in.");
 forbid(shop,'data-nblu-checkout',"Sales home may not duplicate NBL University checkout.");
 forbid(shop,'https://buy.stripe.com/',"Sales home may not bypass the NBL account-billing gateway.");
 forbid(shop,'data-chat-find-form',"Sales home may not host NBL people messaging.");
-need(shop,'href="https://nblschool.com/">NBL University · Coming Soon', "Public school link must preserve the held state.");
+need(shop,'href="https://nblschool.com/">NBL Unreasonable Doubts · Free Campus Tours', "Public school link must identify the open campus.");
+need(shop,"public tuition and general enrollment remain closed","Public school link must distinguish held tuition and general enrollment.");
 need(shop,'href="/company-profile.html"',"Company profile navigation missing.");
 need(shop,'id="operation-build-a-block"',"Existing community initiative missing.");
 need(shop,'href="https://newbeansland.org/pulse/"',"Pulse handoff missing.");
@@ -42,4 +43,4 @@ for(const secret of ["STRIPE_SECRET_KEY","SUPABASE_SERVICE_ROLE_KEY","OPENAI_API
   }
 }
 if(errors.length){console.error("[nbl-world-source] FAIL");errors.forEach(e=>console.error("- "+e));process.exitCode=1;}
-else console.log("[nbl-world-source] PASS: company/community and independent commerce, safe member-service redirects, and held University link.");
+else console.log("[nbl-world-source] PASS: company/community and independent commerce, safe member-service redirects, and separate free campus/held tuition link.");
