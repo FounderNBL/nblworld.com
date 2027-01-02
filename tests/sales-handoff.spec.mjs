@@ -14,8 +14,9 @@ test("NBL World opens on company and commercial offerings and preserves independ
   await expect(page.locator("#operation-build-a-block")).toBeVisible();
   await expect(page.locator("#operation-build-a-block a[href=\"build-a-block.html#get-involved\"]")).toHaveCount(1);
   await expect(page.getByRole("link",{name:"Company profile"})).toHaveAttribute("href","/company-profile.html");
-  await expect(page.locator('video source[src*="NBL_Studio_Presents_The_City_Trailer.mp4"]')).toHaveCount(1);
-  await expect(page.locator("video")).not.toHaveAttribute("autoplay",/./);
+  await expect(page.locator('video source[src*="the-city-series-pitch-45s.mp4"]')).toHaveCount(1);
+  await expect(page.locator('video source[src*="the-city-original-preview-30s.mp4"]')).toHaveCount(1);
+  await expect(page.locator("video[autoplay]")).toHaveCount(0);
   await expect(page.getByRole("link",{name:"Explore NBL music"})).toHaveAttribute("href","https://newbeansland.org/studio/");
   await expect(page.getByRole("link",{name:"Shop clothing"})).toHaveAttribute("href","https://new-beansland.myshopify.com");
   await expect(page.getByRole("link",{name:"Explore books"})).toHaveAttribute("href","https://books.newbeansland.org/");
